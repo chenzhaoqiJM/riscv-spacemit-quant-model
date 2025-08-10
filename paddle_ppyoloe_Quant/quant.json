@@ -1,0 +1,39 @@
+{
+    "model_parameters": {
+        "onnx_model": "ppyoloe_plus_320_coco.onnx",
+        "output_prefix": "ppyoloe_plus_320_coco_quant",
+        "working_dir": "./quant_output",
+        "skip_onnxsim": false
+    },
+    "calibration_parameters": {
+        "calibration_step": 500,
+        "calibration_device": "cpu",
+        "calibration_type": "default",
+        "input_parametres": [
+            {
+                "input_name": "image",
+                "input_shape": [1, 3, 320, 320],
+                "dtype": "float32",
+                "file_type": "img",
+                "color_format": "rgb",
+                "mean_value": [0.0, 0.0, 0.0],
+                "std_value": [1.0, 1.0, 1.0],
+
+                "preprocess_file": "preprocess.py:preprocess_impl",
+                "data_list_path": "img_list.txt"
+            }
+        ]
+    },
+    "quantization_parameters": {
+        "analysis_enable": true,
+        "precision_level": 0,
+        "finetune level": 1,
+        "max_percentile": 0.9999,
+        "custom_setting": [
+            {"input_names": ["Concat.3", "Concat.3"], "output_names": ["Mul.3"], "precision_level": 3},
+            {"input_names": ["Concat.5", "Concat.5"], "output_names": ["Mul.5"], "precision_level": 3},
+            {"input_names": ["Concat.7", "Concat.7"], "output_names": ["Mul.7"], "precision_level": 3}
+        ],
+        "truncate_var_names": ["Softmax.1","Softmax.3", "Softmax.5", "Concat.29"]
+    }
+}
